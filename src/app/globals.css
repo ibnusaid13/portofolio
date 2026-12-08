@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-[#F7F9FC] text-slate-900 dark:bg-[#060811] dark:text-slate-100 antialiased selection:bg-blue-600/20 selection:text-blue-700 dark:selection:bg-violet-500/30 dark:selection:text-violet-200;
+    overflow-x: clip;
+  }
+}
+
+@layer utilities {
+  /* Outlined Hollow Display Text (adaptif Light & Dark Mode) */
+  .text-outline-hero {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(15, 23, 42, 0.32);
+  }
+
+  .dark .text-outline-hero {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(248, 250, 252, 0.36);
+  }
+
+  /* Subtle Architectural Grid + Topographic Aura */
+  .bg-editorial-grid {
+    background-size: 56px 56px;
+    background-image:
+      linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  }
+
+  .dark .bg-editorial-grid {
+    background-size: 56px 56px;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  }
+}
